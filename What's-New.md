@@ -2,32 +2,8 @@
 | :---: | :---: | :--- |
 | v4.0 | December 2016 | Added new solar variability options based on NRLSSI2 model. The solar variability method is selected with input flag `isolvar` and options include using the internal solar constant consistent with the NRLSSI2 model (1360.85 W m<sup>-2</sup>) with no solar cycle variability, applying the mean of Solar Cycles 13-24 to represent averaged facular brightening and sunspot blocking effects over time, or supplying specific facular and sunspot indices to represent solar variability over specific solar cycles over time. Options that use the averaged solar cycle can be scaled to a different solar constant. Additional capability is provided to adjust the amplitude of the averaged solar cycle or to scale the solar constant by spectral band. The Kurucz extraterrestrial solar irradiance specification that was used in RRTMG_SW_v3.91 and earlier remains an available option. |
 | v3.9 | December 2013 | <ul><li>Look up tables of extinction coefficients, single scattering albedos, and asymmetry parameters were regenerated and replaced for the Hu and Stamnes (`LIQFLAG=1`) liquid cloud option to remove small discontinuities in prior versions of these tables. The new tables were derived using Mie calculations at finer spectral resolution than the original method. The updated tables are consistent with those used in the version of this model applied to the CIRC (Continual Intercomparison of Radiation Codes) program. The impact on fluxes is of order 0.5 W m<sup>-2</sup> or less in profiles with liquid clouds.</li><li>In the callable subroutine version of the code, the aerosol input option flag (iaer) was added to the subroutine call list.</li><li>A correction was applied to the ECMWF aerosol input option (`iaer=6`) to fix the initialization and specification of the aerosol optical properties for this method. The primary aerosol input option of ingesting the aerosol optical properties directly was unaffected.</li><li>Instances of the `float` intrinsic function in the code were replaced with the `real` function in several source modules for consistency with the specified real kind type used throughout the code. |
-
-
-	
-RRTMG_SW v3.8
-
-Date: May 2009
-
-    New option added to input absorption coefficient data either through original source statements or through a netCDF data file. Choice of input source is selected in the makefile. This feature was developed and contributed by Patrick Hofmann and Robert Pincus of NOAA.
-
-    The lower bound of allowable liquid droplet effective radius was changed from 1.5 to 2.5 microns for the inflag=2/liqflag=1 cloud input option.
-
-
-	
-RRTMG_SW v3.7
-
-Date: February 2009
-
-    Modified the value of the single scattering albedo threshold (from 0.9995 to 0.9999995) that selects between the general 2-stream scattering solution (for most SSA values) and a simpler, conservative scattering solution when SSA is close to 1.0. The new more restrictive threshold generates improved results within multi-layer, highly scattering clouds when the SSA is just under one. This change will affect fluxes and will significantly affect heating rates within highly scattering clouds, especially those that extend over multiple layers. Negligible changes also occur in clear sky since the single scattering albedo can be close to this threshold when Rayleigh scattering dominates the shortwave extinction. Use of this modification is strongly recommended.
-
-    Added several code changes to the two-stream solver that prevent potential exception problems under single precision.
-
-    A new flag was installed (idelm) that is used to select between either unscaled 'true' direct and diffuse fluxes (idelm=0) or delta-scaled direct and diffuse fluxes (idelm=1). This flag is read from the input file in the column version of the model. In the code to be used in GCMs, it is set by default to 1 to provide scaled direct and diffuse fluxes. Total fluxes continue to be provided only as delta-scaled quantities.
-
-    Added a new makefile to the build directory for IBM XL platforms.
-
-    Updated the rrtmg_sw_instructions.txt file in the doc directory.
+| v3.8 | May 2009 | <ul><li>New option added to input absorption coefficient data either through original source statements or through a netCDF data file. Choice of input source is selected in the makefile. This feature was developed and contributed by Patrick Hofmann and Robert Pincus of NOAA.</li><li>The lower bound of allowable liquid droplet effective radius was changed from 1.5 to 2.5 microns for the `inflag=2`/`liqflag=1` cloud input option.</li> |
+| v3.7 | February 2009 | <ul><li>Modified the value of the single scattering albedo threshold (from 0.9995 to 0.9999995) that selects between the general 2-stream scattering solution (for most SSA values) and a simpler, conservative scattering solution when SSA is close to 1.0. The new more restrictive threshold generates improved results within multi-layer, highly scattering clouds when the SSA is just under one. This change will affect fluxes and will significantly affect heating rates within highly scattering clouds, especially those that extend over multiple layers. Negligible changes also occur in clear sky since the single scattering albedo can be close to this threshold when Rayleigh scattering dominates the shortwave extinction. Use of this modification is strongly recommended.</li><li>Added several code changes to the two-stream solver that prevent potential exception problems under single precision.</li><li>A new flag was installed (`idelm`) that is used to select between either unscaled 'true' direct and diffuse fluxes (idelm=0) or delta-scaled direct and diffuse fluxes (`idelm=1`). This flag is read from the input file in the column version of the model. In the code to be used in GCMs, it is set by default to 1 to provide scaled direct and diffuse fluxes. Total fluxes continue to be provided only as delta-scaled quantities.</li><li>Added a new `makefile` to the build directory for IBM XL platforms.</li><li>Updated the `rrtmg_sw_instructions.txt` file in the doc directory.|
 
 
 	
