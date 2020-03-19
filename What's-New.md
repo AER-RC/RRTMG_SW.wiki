@@ -65,18 +65,4 @@ Date: August 2007
 
 
 	
-RRTMG_SW v3.0
-
-Date: April 2007
-
-    Major source code reformatting to utilize modern FORTRAN90 features such as modules. Older common blocks have been removed from all but I/O related source files to retain I/O compatibility with RRTM.
-
-    Model can be run as a stand-alone column model using the same I/O format as RRTM and LBLRTM, or it can be used as a callable subroutine and implemented within a global or regional model.
-
-    McICA (Monte Carlo Independent Column Approximation) capabililty added for representation of sub-grid cloud variability such as cloud fraction and cloud overlap.
-
-    Includes two options for the random number generator needed for McICA.
-
-    Sample makefiles for several computer platforms are provided.
-
-    Sample input and output files and instructions for the input files are also included in the source package.
+| v3.0 | April 2007 | <ul><li>Major source code reformatting to utilize modern FORTRAN90 features such as modules. Older common blocks have been removed from all but I/O related source files to retain I/O compatibility with RRTM.</li><li>Model can be run as a stand-alone column model using the same I/O format as RRTM and LBLRTM, or it can be used as a callable subroutine and implemented within a global or regional model.</li><li>McICA (Monte Carlo Independent Column Approximation) capabililty added for representation of sub-grid cloud variability such as cloud fraction and cloud overlap.</li><li>Includes two options for the random number generator needed for McICA.</li><li>Sample makefiles for several computer platforms are provided.</li><li>Sample input and output files and instructions for the input files are also included in the source package.</li>
