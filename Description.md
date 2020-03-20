@@ -2,9 +2,11 @@ RRTMG\_SW is a radiative transfer model that utilizes the correlated-*k* approac
 
 ![Clear sky comparison of the latest version of RRTMG_SW (using 2 streams) relative to RRTM_SW (using 16 streams with DISORT).](http://rtweb.aer.com/images/rrtmg_sw_v3.1_rrtm_sw_v2.5.gif "Clear sky comparison of the latest version of RRTMG_SW (using 2 streams) relative to RRTM_SW (using 16 streams with DISORT)")
 
+## Key Features
+
 Key features of RRTMG_SW are:
 
-* Absorption coefficient data for the *k*-distributions are obtained directly from the line-by-line radiative transfer model, [LBLRTM](http://rtweb.aer.com/lblrtm_frame.html), which has been extensively validated against observations, principally at the ARM SGP site. Data are consistent with those used in RRTM_SW_v2.5, which is described on [its own RTWeb page](http://rtweb.aer.com/rrtm_sw_whats_new.html), and the differences between RRTMG and RRTM have their own [Wiki page](https://github.com/AER-RC/RRTMG_SW/wiki/RRTMG_SW-vs.-RRTM_SW).
+* Absorption coefficient data for the *k*-distributions are obtained directly from the line-by-line radiative transfer model, [LBLRTM](http://rtweb.aer.com/lblrtm_frame.html), which has been extensively validated against observations, principally at the ARM SGP site. Data are consistent with those used in RRTM_SW_v2.5, which is described on [its own RTWeb page](http://rtweb.aer.com/rrtm_sw_whats_new.html).
 * Fluxes and heating rates can be calculated over fourteen contiguous bands in the shortwave (820-50000 cm<sup>-1</sup>, or 0.2-12.20 microns). The individual band ranges (in wavenumbers, cm<sup>-1</sup>) are: 
  1. 2600-3250
  2. 3250-4000
@@ -37,3 +39,14 @@ The last band is coded out of sequence to preserve spectral continuity with the 
   * Reference: Fu, Q., An accurate parameterization of the solar radiative properties of cirrus clouds for climate models.  *J. Climate*, 9, 2058-2082, 1996. 
 * Absorption coefficients and other initialization data can be optionally input through a netCDF data file. This feature was developed and provided by Patrick Hofmann and Robert Pincus of NOAA.
 * Several options for treating solar variability are available based on the NRLSSI2 solar model, which allows the use of a fixed solar constant, a time-varying total solar irradiance based on the mean solar cycle, or a varying total solar irradiance defined by specific time-varying input indices for facular brightening and sunspot dimming. The constant total solar irradiance based on the Kurucz model in all versions of RRTMG_SW prior to v4.0 also remains available.
+
+## RRTMG\_SW vs. RRTM\_SW
+Key differences between RRTMG_SW and RRTM_SW are:
+
+* RRTMG_SW uses a two-stream algorithm for multiple scattering, and RRTM_SW uses DISORT; Reference: Oreopoulos and Barker (1999).
+* RRTMG_SW uses reduced set of *g*-intervals (112) for integration over extinction in each band relative to full set of *g*-intervals used in RRTM_SW (224).
+* RRTMG_SW includes McICA (Monte-Carlo Independant Column Approximation) capability to represent sub-grid cloud variability with random, maximum-random and maximum options for cloud overlap; References: Barker et al. (2003), Pincus *et al.*, JGR, (2003); RRTM_SW does not include McICA and does not have cloud fraction capability; it is limited to clear or fully overcast cloud conditions.
+* RRTMG_SW coding has been reformatted to use many `FORTRAN90` features.
+* RRTMG_SW can be used as a callable subroutine and adapted for use within global or regional models.
+* RRTMG_SW can optionally read the required input data either from a netCDF file or from the original RRTM_SW source data statements.
+* RRTMG_SW can treat solar variability based on the NRLSSI2 solar model.
