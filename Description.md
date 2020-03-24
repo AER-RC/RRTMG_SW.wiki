@@ -8,20 +8,28 @@ Key features of RRTMG_SW are:
 
 * Absorption coefficient data for the *k*-distributions are obtained directly from the line-by-line radiative transfer model, [LBLRTM](http://rtweb.aer.com/lblrtm_frame.html), which has been extensively validated against observations, principally at the ARM SGP site. Data are consistent with those used in RRTM_SW_v2.5, which is described on [its own RTWeb page](http://rtweb.aer.com/rrtm_sw_whats_new.html).
 * Fluxes and heating rates can be calculated over fourteen contiguous bands in the shortwave (820-50000 cm<sup>-1</sup>, or 0.2-12.20 microns). The individual band ranges (in wavenumbers, cm<sup>-1</sup>) are: 
- 1. 2600-3250
- 2. 3250-4000
- 3. 4000-4650
- 4. 4650-5150
- 5. 5150-6150
- 6. 6150-7700
- 7. 7700-8050
- 8. 8050-12850
- 9. 12850-16000
- 10. 16000-22650
+
  11. 22650-29000
  12. 29000-38000
  13. 38000-50000
  14. 820-2600
+
+| Band | _v<sub>1</sub>_ | _v<sub>2</sub>_ |
+| :---: | :---: | :---: |
+| 1 | 2600 | 3250 | 
+| 2 | 350 | 4000 | 
+| 3 | 4000 | 4650 | 
+| 4 | 4650 | 5150 |  
+| 5 | 5150 | 6150 |  
+| 6 | 6150 | 7700 |  
+| 7 | 7700 | 8050 |  
+| 8 | 8050 | 12850 |  
+| 9 | 12850 | 16000 | 
+| 10 | 16000 | 22650 |  
+| 11 | 22650 | 29000 |  
+| 12 | 29000 | 38000 |  
+| 13 | 38000 | 50000 |  
+| 14 | 820 | 2600 | 
 
 The last band is coded out of sequence to preserve spectral continuity with the longwave bands.
 * Modeled sources of extinction are water vapor, carbon dioxide, ozone, methane, oxygen, nitrogen, aerosols, and Rayleigh scattering
