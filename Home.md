@@ -1,1 +1,1 @@
-https://github.com/AER-RC/RRTMG_LW/wiki
+SW home page notes are in the [LW Wiki](https://github.com/AER-RC/RRTMG_SW.wiki.git)
