@@ -1,3 +1,7 @@
+# Software Reference
+RRTMG_SW. (2004). RRTM (Shortwave) for General Circulation Models. Developed by E.J. Mlawer, M.J. Iacono, and S.A. Clough [Software]. Atmospheric and Environmental Research, Radiation and Climate Group. Available from https://github.com/AER-RC/RRTMG_SW
+
+# Principal References
 * Pincus, R., et al., Radiative flux and forcing parameterization error in aerosol-free clear skies, _Geophys. Res. Lett._, 42, 5485-5492, doi:10.1002/2015GL064291, 2015.
 * Oreopoulos, L., E. Mlawer, J. Delamere, T. Shippert, J. Cole, B. Fomin, M. Iacono, Z. Jin, J. Li, J. Manners, P. Raisanen, F. Rose, Y. Zhang, M.J. Wilson, and W.B. Rossow, The Continual Intercomparison of Radiation Codes: Results from Phase I, _J. Geophys. Res._, 117, D06118, doi:10.1029/2011JD016821, 2012.
 * Iacono, M.J., J.S. Delamere, E.J. Mlawer, M.W. Shephard, S.A. Clough, and W.D. Collins, Radiative forcing by long-lived greenhouse gases: Calculations with the AER radiative transfer models, _J. Geophys. Res._, 113, D13103, doi:10.1029/2008JD009944, 2008.
